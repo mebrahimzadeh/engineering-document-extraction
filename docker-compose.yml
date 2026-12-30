@@ -1,0 +1,48 @@
+# Synthetic demo data only. One-command run: docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: demo10
+      POSTGRES_USER: demo10
+      POSTGRES_PASSWORD: demo10-local-only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo10"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://demo10:demo10-local-only@db:5432/demo10
+      EXTRACTION_PROVIDER: ${EXTRACTION_PROVIDER:-mock}
+      LLM_API_BASE_URL: ${LLM_API_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL_NAME: ${LLM_MODEL_NAME:-gpt-4o-mini}
+      AUTO_APPROVE_CONFIDENCE_THRESHOLD: ${AUTO_APPROVE_CONFIDENCE_THRESHOLD:-0.90}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      MAX_PAGES: ${MAX_PAGES:-30}
+    ports:
+      - "8000:8000"
+    volumes:
+      - documents:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+volumes:
+  pgdata:
+  documents:

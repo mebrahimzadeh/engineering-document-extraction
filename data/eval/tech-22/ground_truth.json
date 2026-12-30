@@ -1,0 +1,127 @@
+{
+  "doc_id": "tech-22",
+  "doc_type": "technical_spec",
+  "split": "eval",
+  "file": "data/eval/tech-22/document.pdf",
+  "page_count": 3,
+  "scan_like": false,
+  "planted_error": null,
+  "fields": {
+    "equipment_name": {
+      "value": "Pressure Vessel",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Saman Synthetic Systems",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-PV-247",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 7.5,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 16,
+        "unit": "bar",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 400,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "speed",
+        "value": 3550,
+        "unit": "rpm",
+        "page": 1
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 120,
+        "unit": "C",
+        "page": 1
+      },
+      {
+        "parameter": "weight",
+        "value": 1200,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "DEMO-STD-77",
+        "unit": "-",
+        "page": 2
+      },
+      {
+        "parameter": "efficiency",
+        "value": 91,
+        "unit": "%",
+        "page": 2
+      },
+      {
+        "parameter": "noise_level",
+        "value": 83,
+        "unit": "dB",
+        "page": 2
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 200,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "dimensions",
+        "value": 1000,
+        "unit": "mm",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": 5,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 120,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 40,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 22: verify pressure vessel alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}

@@ -1,0 +1,84 @@
+{
+  "doc_id": "contract-16",
+  "doc_type": "contract",
+  "split": "eval",
+  "file": "data/eval/contract-16/document.pdf",
+  "page_count": 6,
+  "scan_like": false,
+  "planted_error": null,
+  "fields": {
+    "contract_number": {
+      "value": "SYN-C-1016",
+      "unit": null,
+      "page": 1
+    },
+    "party_a_name": {
+      "value": "Zeta Synthetic Construction Co.",
+      "unit": null,
+      "page": 1
+    },
+    "party_b_name": {
+      "value": "Theta Demo Equipment Co.",
+      "unit": null,
+      "page": 1
+    },
+    "subject": {
+      "value": "Engineering services for synthetic plant upgrade",
+      "unit": null,
+      "page": 1
+    },
+    "total_amount_toman": {
+      "value": 9600000000,
+      "unit": "toman",
+      "page": 1
+    },
+    "currency": {
+      "value": "toman",
+      "unit": null,
+      "page": 1
+    },
+    "start_date_jalali": {
+      "value": "1404/01/15",
+      "unit": null,
+      "page": 2
+    },
+    "end_date_jalali": {
+      "value": "1405/01/15",
+      "unit": null,
+      "page": 2
+    },
+    "delivery_deadline_jalali": {
+      "value": "1404/07/15",
+      "unit": null,
+      "page": 2
+    },
+    "payment_terms": [
+      {
+        "percent": 50,
+        "trigger": "advance payment",
+        "page": 2
+      },
+      {
+        "percent": 50,
+        "trigger": "final acceptance",
+        "page": 2
+      }
+    ],
+    "late_penalty_percent_per_day": {
+      "value": 0.15,
+      "unit": "%/day",
+      "page": 2
+    },
+    "warranty_months": {
+      "value": 6,
+      "unit": "months",
+      "page": 2
+    },
+    "termination_clause_summary": {
+      "value": "Either party may terminate with 30 days written notice (Clause 9).",
+      "unit": null,
+      "page": 3
+    }
+  },
+  "synthetic": true
+}

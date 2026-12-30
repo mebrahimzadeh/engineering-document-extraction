@@ -1,0 +1,320 @@
+{
+  "synthetic": true,
+  "provider": "mock",
+  "model_name": "mock-rules-v1",
+  "held_out_documents": 12,
+  "by_doc_type": {
+    "technical_spec": 7,
+    "contract": 5
+  },
+  "field_accuracy": {
+    "contract_required": 1.0,
+    "contract_required_n": 45,
+    "technical_spec_required": 1.0,
+    "technical_spec_required_n": 88,
+    "spec_table_rows": 1.0,
+    "spec_table_rows_n": 74,
+    "overall": 1.0,
+    "overall_n": 170
+  },
+  "source_page_accuracy": 1.0,
+  "source_page_n": 170,
+  "simulated_correction_rate": 0.0,
+  "routing": {
+    "auto_approved": 10,
+    "needs_review": 2,
+    "auto_approved_without_required_error_rate": 1.0
+  },
+  "planted_errors": {
+    "held_out_total": 2,
+    "caught": 2,
+    "catch_rate": 1.0
+  },
+  "latency_ms": {
+    "p50": 490.4,
+    "p95": 744.2,
+    "mean": 550.1
+  },
+  "cost_usd_per_document": 0.0,
+  "per_field": {
+    "equipment_name": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "manufacturer_label": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "model_code": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "spec_rows.power": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "spec_rows.working_pressure": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "spec_rows.voltage": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "spec_rows.dimensions": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "spec_rows.flow_rate": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "spec_rows.speed": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "spec_rows.weight": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "spec_rows.operating_temperature": {
+      "correct": 7,
+      "total": 7,
+      "accuracy": 1.0
+    },
+    "spec_rows.noise_level": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "spec_rows.efficiency": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "spec_rows.reference_standard": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "spec_rows.inlet_diameter": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "contract_number": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "party_a_name": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "party_b_name": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "subject": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "total_amount_toman": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "start_date_jalali": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "end_date_jalali": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "delivery_deadline_jalali": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "late_penalty_percent_per_day": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "warranty_months": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "termination_clause_summary": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "payment_terms": {
+      "correct": 15,
+      "total": 15,
+      "accuracy": 1.0
+    }
+  },
+  "documents": [
+    {
+      "doc_id": "tech-18",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9433,
+      "planted_error": null,
+      "latency_ms": 685.5,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "tech-19",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9429,
+      "planted_error": null,
+      "latency_ms": 320.4,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "tech-20",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "needs_review",
+      "reasons": [
+        "validation_failed"
+      ],
+      "overall_confidence": 0.9429,
+      "planted_error": "unit_not_allowed:working_pressure=kg",
+      "latency_ms": 287.3,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "tech-21",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9436,
+      "planted_error": null,
+      "latency_ms": 490.4,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "tech-22",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9431,
+      "planted_error": null,
+      "latency_ms": 496.8,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "tech-23",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.944,
+      "planted_error": null,
+      "latency_ms": 426.9,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "tech-24",
+      "doc_type": "technical_spec",
+      "detected_doc_type": "technical_spec",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9429,
+      "planted_error": null,
+      "latency_ms": 484.7,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "contract-12",
+      "doc_type": "contract",
+      "detected_doc_type": "contract",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9567,
+      "planted_error": null,
+      "latency_ms": 683.5,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "contract-13",
+      "doc_type": "contract",
+      "detected_doc_type": "contract",
+      "status": "needs_review",
+      "reasons": [
+        "validation_failed"
+      ],
+      "overall_confidence": 0.9567,
+      "planted_error": "installments_not_100:sum=90",
+      "latency_ms": 400.3,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "contract-14",
+      "doc_type": "contract",
+      "detected_doc_type": "contract",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9567,
+      "planted_error": null,
+      "latency_ms": 495.4,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "contract-15",
+      "doc_type": "contract",
+      "detected_doc_type": "contract",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.956,
+      "planted_error": null,
+      "latency_ms": 744.2,
+      "required_field_errors": 0
+    },
+    {
+      "doc_id": "contract-16",
+      "doc_type": "contract",
+      "detected_doc_type": "contract",
+      "status": "auto_approved",
+      "reasons": [],
+      "overall_confidence": 0.9575,
+      "planted_error": null,
+      "latency_ms": 1086.3,
+      "required_field_errors": 0
+    }
+  ],
+  "caveat": "Mock provider on synthetic held-out documents: these numbers measure pipeline contract correctness (parsing, schema, validators, routing), not generalization to real documents or real OCR/LLM accuracy."
+}

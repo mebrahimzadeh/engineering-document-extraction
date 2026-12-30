@@ -1,0 +1,127 @@
+{
+  "doc_id": "tech-10",
+  "doc_type": "technical_spec",
+  "split": "dev",
+  "file": "data/synthetic/tech-10/document.pdf",
+  "page_count": 3,
+  "scan_like": true,
+  "planted_error": null,
+  "fields": {
+    "equipment_name": {
+      "value": "Air Compressor",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Saman Synthetic Systems",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-CMP-163",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 22,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 6,
+        "unit": "bar",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 660,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "weight",
+        "value": 3800,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 200,
+        "unit": "mm",
+        "page": 1
+      },
+      {
+        "parameter": "flow_rate",
+        "value": 40,
+        "unit": "m3/h",
+        "page": 1
+      },
+      {
+        "parameter": "efficiency",
+        "value": 72,
+        "unit": "%",
+        "page": 2
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 180,
+        "unit": "C",
+        "page": 2
+      },
+      {
+        "parameter": "noise_level",
+        "value": 83,
+        "unit": "dB",
+        "page": 2
+      },
+      {
+        "parameter": "speed",
+        "value": 960,
+        "unit": "rpm",
+        "page": 2
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "SYN-STD-101",
+        "unit": "-",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": -10,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 120,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 64,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 10: verify air compressor alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}

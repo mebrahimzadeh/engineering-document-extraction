@@ -1,0 +1,133 @@
+{
+  "doc_id": "tech-09",
+  "doc_type": "technical_spec",
+  "split": "dev",
+  "file": "data/synthetic/tech-09/document.pdf",
+  "page_count": 3,
+  "scan_like": false,
+  "planted_error": "value_out_of_range:voltage=999999V",
+  "fields": {
+    "equipment_name": {
+      "value": "Centrifugal Pump",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Atlas Fictional Equipment Co.",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-PMP-156",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 55,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 10,
+        "unit": "bar",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 999999,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "noise_level",
+        "value": 68,
+        "unit": "dB",
+        "page": 1
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 180,
+        "unit": "C",
+        "page": 1
+      },
+      {
+        "parameter": "flow_rate",
+        "value": 160,
+        "unit": "m3/h",
+        "page": 1
+      },
+      {
+        "parameter": "dimensions",
+        "value": 1250,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 150,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "speed",
+        "value": 3550,
+        "unit": "rpm",
+        "page": 2
+      },
+      {
+        "parameter": "efficiency",
+        "value": 85,
+        "unit": "%",
+        "page": 2
+      },
+      {
+        "parameter": "weight",
+        "value": 3800,
+        "unit": "kg",
+        "page": 2
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "DEMO-STD-77",
+        "unit": "-",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": -20,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 90,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 16,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 9: verify centrifugal pump alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}

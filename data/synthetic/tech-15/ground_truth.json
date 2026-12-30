@@ -1,0 +1,133 @@
+{
+  "doc_id": "tech-15",
+  "doc_type": "technical_spec",
+  "split": "dev",
+  "file": "data/synthetic/tech-15/document.pdf",
+  "page_count": 4,
+  "scan_like": false,
+  "planted_error": "unit_not_allowed:flow_rate=bar",
+  "fields": {
+    "equipment_name": {
+      "value": "Chiller Unit",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Atlas Fictional Equipment Co.",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-CHL-198",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 250,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 10,
+        "unit": "bar",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 380,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "dimensions",
+        "value": 1000,
+        "unit": "mm",
+        "page": 1
+      },
+      {
+        "parameter": "weight",
+        "value": 3800,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "speed",
+        "value": 1450,
+        "unit": "rpm",
+        "page": 1
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "SYN-STD-204",
+        "unit": "-",
+        "page": 2
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 50,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "noise_level",
+        "value": 72,
+        "unit": "dB",
+        "page": 2
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 180,
+        "unit": "C",
+        "page": 2
+      },
+      {
+        "parameter": "efficiency",
+        "value": 82,
+        "unit": "%",
+        "page": 2
+      },
+      {
+        "parameter": "flow_rate",
+        "value": 160,
+        "unit": "bar",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": -10,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 150,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 25,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 15: verify chiller unit alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}

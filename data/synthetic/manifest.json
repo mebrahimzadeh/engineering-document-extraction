@@ -1,0 +1,406 @@
+{
+  "seed": 42,
+  "synthetic": true,
+  "documents": [
+    {
+      "doc_id": "tech-01",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-01/document.pdf",
+      "page_count": 2,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-02",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-02/document.pdf",
+      "page_count": 4,
+      "scan_like": true,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-03",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-03/document.xlsx",
+      "page_count": 1,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-04",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-04/document.pdf",
+      "page_count": 2,
+      "scan_like": false,
+      "planted_error": "unit_not_allowed:working_pressure=kg",
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-05",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-05/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-06",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-06/document.pdf",
+      "page_count": 3,
+      "scan_like": true,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-07",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-07/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-08",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-08/document.xlsx",
+      "page_count": 1,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-09",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-09/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": "value_out_of_range:voltage=999999V",
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-10",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-10/document.pdf",
+      "page_count": 3,
+      "scan_like": true,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-11",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-11/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-12",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-12/document.xlsx",
+      "page_count": 1,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-13",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-13/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-14",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-14/document.pdf",
+      "page_count": 4,
+      "scan_like": true,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-15",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-15/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": "unit_not_allowed:flow_rate=bar",
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-16",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-16/document.pdf",
+      "page_count": 2,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-17",
+      "doc_type": "technical_spec",
+      "split": "dev",
+      "file": "data/synthetic/tech-17/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-18",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-18/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-19",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-19/document.pdf",
+      "page_count": 2,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-20",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-20/document.pdf",
+      "page_count": 2,
+      "scan_like": false,
+      "planted_error": "unit_not_allowed:working_pressure=kg",
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-21",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-21/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-22",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-22/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-23",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-23/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "tech-24",
+      "doc_type": "technical_spec",
+      "split": "eval",
+      "file": "data/eval/tech-24/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-01",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-01/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-02",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-02/document.pdf",
+      "page_count": 5,
+      "scan_like": true,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-03",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-03/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": "installments_not_100:sum=90",
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-04",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-04/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-05",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-05/document.pdf",
+      "page_count": 5,
+      "scan_like": false,
+      "planted_error": "end_before_start",
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-06",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-06/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-07",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-07/document.pdf",
+      "page_count": 3,
+      "scan_like": true,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-08",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-08/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-09",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-09/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": "installments_not_100:sum=110",
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-10",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-10/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-11",
+      "doc_type": "contract",
+      "split": "dev",
+      "file": "data/synthetic/contract-11/document.pdf",
+      "page_count": 5,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-12",
+      "doc_type": "contract",
+      "split": "eval",
+      "file": "data/eval/contract-12/document.pdf",
+      "page_count": 4,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-13",
+      "doc_type": "contract",
+      "split": "eval",
+      "file": "data/eval/contract-13/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": "installments_not_100:sum=90",
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-14",
+      "doc_type": "contract",
+      "split": "eval",
+      "file": "data/eval/contract-14/document.pdf",
+      "page_count": 3,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-15",
+      "doc_type": "contract",
+      "split": "eval",
+      "file": "data/eval/contract-15/document.pdf",
+      "page_count": 5,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    },
+    {
+      "doc_id": "contract-16",
+      "doc_type": "contract",
+      "split": "eval",
+      "file": "data/eval/contract-16/document.pdf",
+      "page_count": 6,
+      "scan_like": false,
+      "planted_error": null,
+      "synthetic": true
+    }
+  ]
+}

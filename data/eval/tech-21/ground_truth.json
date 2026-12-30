@@ -1,0 +1,115 @@
+{
+  "doc_id": "tech-21",
+  "doc_type": "technical_spec",
+  "split": "eval",
+  "file": "data/eval/tech-21/document.pdf",
+  "page_count": 3,
+  "scan_like": false,
+  "planted_error": null,
+  "fields": {
+    "equipment_name": {
+      "value": "Electric Motor",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Atlas Fictional Equipment Co.",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-MTR-240",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 30,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 16,
+        "unit": "bar",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 400,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "DEMO-STD-77",
+        "unit": "-",
+        "page": 1
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 50,
+        "unit": "mm",
+        "page": 1
+      },
+      {
+        "parameter": "flow_rate",
+        "value": 63,
+        "unit": "m3/h",
+        "page": 2
+      },
+      {
+        "parameter": "dimensions",
+        "value": 1000,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "weight",
+        "value": 250,
+        "unit": "kg",
+        "page": 2
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 120,
+        "unit": "C",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": -10,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 120,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 16,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 21: verify electric motor alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}

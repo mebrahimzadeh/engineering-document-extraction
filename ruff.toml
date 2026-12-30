@@ -1,0 +1,9 @@
+target-version = "py312"
+line-length = 110
+
+[lint]
+ignore = [
+    "B008",   # FastAPI Depends/File defaults are idiomatic
+    "BLE001", # deliberate broad catch around provider/OCR failures -> human review
+    "EXE001", # scripts are run via `python scripts/...`
+]

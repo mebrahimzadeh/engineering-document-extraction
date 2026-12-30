@@ -1,0 +1,94 @@
+{
+  "doc_id": "contract-08",
+  "doc_type": "contract",
+  "split": "dev",
+  "file": "data/synthetic/contract-08/document.pdf",
+  "page_count": 3,
+  "scan_like": false,
+  "planted_error": null,
+  "fields": {
+    "contract_number": {
+      "value": "SYN-C-1008",
+      "unit": null,
+      "page": 1
+    },
+    "party_a_name": {
+      "value": "Theta Demo Equipment Co.",
+      "unit": null,
+      "page": 1
+    },
+    "party_b_name": {
+      "value": "Alpha Synthetic Industries Co.",
+      "unit": null,
+      "page": 1
+    },
+    "subject": {
+      "value": "Maintenance services for demo equipment",
+      "unit": null,
+      "page": 1
+    },
+    "total_amount_toman": {
+      "value": 850000000,
+      "unit": "toman",
+      "page": 1
+    },
+    "currency": {
+      "value": "toman",
+      "unit": null,
+      "page": 1
+    },
+    "start_date_jalali": {
+      "value": "1404/10/10",
+      "unit": null,
+      "page": 2
+    },
+    "end_date_jalali": {
+      "value": "1406/04/10",
+      "unit": null,
+      "page": 2
+    },
+    "delivery_deadline_jalali": {
+      "value": "1405/04/10",
+      "unit": null,
+      "page": 2
+    },
+    "payment_terms": [
+      {
+        "percent": 25,
+        "trigger": "advance payment",
+        "page": 2
+      },
+      {
+        "percent": 25,
+        "trigger": "on delivery",
+        "page": 2
+      },
+      {
+        "percent": 25,
+        "trigger": "installation",
+        "page": 2
+      },
+      {
+        "percent": 25,
+        "trigger": "final acceptance",
+        "page": 2
+      }
+    ],
+    "late_penalty_percent_per_day": {
+      "value": 0.15,
+      "unit": "%/day",
+      "page": 2
+    },
+    "warranty_months": {
+      "value": 12,
+      "unit": "months",
+      "page": 2
+    },
+    "termination_clause_summary": {
+      "value": "Either party may terminate with 30 days written notice (Clause 9).",
+      "unit": null,
+      "page": 3
+    }
+  },
+  "synthetic": true
+}

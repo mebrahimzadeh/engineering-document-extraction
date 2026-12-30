@@ -1,0 +1,133 @@
+{
+  "doc_id": "tech-20",
+  "doc_type": "technical_spec",
+  "split": "eval",
+  "file": "data/eval/tech-20/document.pdf",
+  "page_count": 2,
+  "scan_like": false,
+  "planted_error": "unit_not_allowed:working_pressure=kg",
+  "fields": {
+    "equipment_name": {
+      "value": "Heat Exchanger",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Pars Demo Manufacturing",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-HX-233",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 75,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 64,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 3300,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "weight",
+        "value": 1200,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "dimensions",
+        "value": 2000,
+        "unit": "mm",
+        "page": 1
+      },
+      {
+        "parameter": "efficiency",
+        "value": 82,
+        "unit": "%",
+        "page": 1
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 150,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 150,
+        "unit": "C",
+        "page": 2
+      },
+      {
+        "parameter": "speed",
+        "value": 3550,
+        "unit": "rpm",
+        "page": 2
+      },
+      {
+        "parameter": "flow_rate",
+        "value": 320,
+        "unit": "m3/h",
+        "page": 2
+      },
+      {
+        "parameter": "noise_level",
+        "value": 79,
+        "unit": "dB",
+        "page": 2
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "SYN-STD-101",
+        "unit": "-",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": 5,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 180,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 40,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 20: verify heat exchanger alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}

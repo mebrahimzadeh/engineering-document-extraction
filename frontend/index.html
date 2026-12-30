@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استخراج اسناد مهندسی — بازبینی انسانی (دادهٔ مصنوعی)</title>
+<style>
+  :root{--bg:#141318;--surface:#1e1c24;--surface2:#26232f;--text:#ece8e1;--muted:#aea8a1;
+        --border:#35323a;--gold:#d9b76b;--green:#3fae7a;--red:#e06c5c;--amber:#e0a83c}
+  *{box-sizing:border-box} body{margin:0;font-family:Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0} nav a{color:var(--muted);margin-inline-end:14px;text-decoration:none;cursor:pointer}
+  nav a.active{color:var(--gold)}
+  .banner{background:#3f2320;color:#f2d7d2;padding:8px 20px;font-size:13px}
+  main{padding:20px;max-width:1280px;margin:auto}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border-bottom:1px solid var(--border);text-align:right}
+  button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer}
+  button.primary{background:var(--gold);color:#19181c;font-weight:bold} button.danger{border-color:var(--red);color:var(--red)}
+  input,select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px}
+  .badge{padding:2px 8px;border-radius:20px;font-size:11px;border:1px solid var(--border)}
+  .auto_approved,.approved{color:var(--green)} .needs_review{color:var(--amber)} .rejected,.failed{color:var(--red)}
+  .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+  .page-wrap{position:relative;background:#fff;border-radius:8px;overflow:hidden}
+  .page-wrap img{width:100%;display:block}
+  .highlight{position:absolute;border:3px solid var(--gold);background:rgba(217,183,107,.25);border-radius:3px;pointer-events:none}
+  .field{border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer}
+  .field.selected{border-color:var(--gold)} .field .name{color:var(--muted);font-size:12px;direction:ltr;text-align:left}
+  .field .evidence{color:var(--muted);font-size:12px;margin-top:4px;direction:ltr;text-align:left}
+  .conf{font-size:11px} .conf.low{color:var(--amber)} .conf.high{color:var(--green)}
+  .error{color:var(--red);font-size:13px;margin:4px 0} .muted{color:var(--muted);font-size:13px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .ltr{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<header>
+  <h1>استخراج اسناد مهندسی و قرارداد</h1>
+  <nav>
+    <a data-view="home" class="active">آپلود و اسناد</a>
+    <a data-view="queue">صف بازبینی</a>
+    <a data-view="reports">گزارش دقت</a>
+  </nav>
+</header>
+<div class="banner">دادهٔ نمایشی مصنوعی (Synthetic demo data) — همهٔ اسناد، شرکت‌ها و قراردادها ساختگی و واترمارک‌دارند؛ هیچ سند واقعی نیست.</div>
+<main id="app"></main>
+<script>
+const API = location.port === '3000' ? 'http://localhost:8000' : '';
+const app = document.getElementById('app');
+let state = {view:'home', doc:null, task:null, page:1, selected:null, edits:{}};
+
+async function api(path, opts){ const r = await fetch(API+path, opts); if(!r.ok) throw new Error(await r.text()); return r.json(); }
+function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function statusBadge(s){ return `<span class="badge ${esc(s)}">${esc(s)}</span>`; }
+
+document.querySelectorAll('nav a').forEach(a => a.onclick = () => {
+  document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active')); a.classList.add('active');
+  state.view = a.dataset.view; render();
+});
+
+async function render(){
+  if(state.view==='home') return renderHome();
+  if(state.view==='queue') return renderQueue();
+  if(state.view==='review') return renderReview();
+  if(state.view==='reports') return renderReports();
+}
+
+async function renderHome(){
+  const docs = await api('/api/documents');
+  app.innerHTML = `
+    <div class="card"><h3>آپلود سند مصنوعی (PDF / Excel / تصویر)</h3>
+      <div class="row"><input type="file" id="file" accept=".pdf,.xlsx,.png,.jpg,.jpeg">
+      <button class="primary" id="upload">آپلود و استخراج</button><span class="muted" id="msg"></span></div>
+      <p class="muted">نمونه‌ها در پوشهٔ <span class="ltr">data/synthetic</span> و <span class="ltr">data/eval</span> هستند.</p></div>
+    <div class="card"><h3>اسناد</h3><table><tr><th>فایل</th><th>نوع</th><th>وضعیت</th><th>اطمینان کلی</th><th>صفحه</th><th></th></tr>
+    ${docs.map(d=>`<tr><td class="ltr">${esc(d.file_name)}</td><td class="ltr">${esc(d.doc_type)}</td>
+      <td>${statusBadge(d.status)}</td><td>${d.overall_confidence ?? '—'}</td><td>${d.page_count}</td>
+      <td><button onclick="openDoc('${d.id}')">مشاهده / بازبینی</button></td></tr>`).join('') || '<tr><td colspan="6">هنوز سندی آپلود نشده است.</td></tr>'}
+    </table></div>`;
+  document.getElementById('upload').onclick = async () => {
+    const f = document.getElementById('file').files[0]; if(!f) return;
+    const fd = new FormData(); fd.append('file', f);
+    document.getElementById('msg').textContent = 'در حال پردازش…';
+    try{ const d = await api('/api/documents', {method:'POST', body:fd}); openDoc(d.id); }
+    catch(e){ document.getElementById('msg').textContent = 'خطا: '+e.message; }
+  };
+}
+
+async function renderQueue(){
+  const tasks = await api('/api/review/queue');
+  app.innerHTML = `<div class="card"><h3>صف بازبینی انسانی</h3>
+    <table><tr><th>فایل</th><th>نوع سند</th><th>دلیل</th><th>اطمینان</th><th></th></tr>
+    ${tasks.map(t=>`<tr><td class="ltr">${esc(t.document?.file_name)}</td><td class="ltr">${esc(t.document?.doc_type)}</td>
+      <td class="ltr">${esc((t.reasons||[]).join(', '))}</td><td>${t.document?.overall_confidence ?? '—'}</td>
+      <td><button onclick="openDoc('${t.document_id}','${t.id}')">بازبینی</button></td></tr>`).join('')
+      || '<tr><td colspan="5">صف خالی است.</td></tr>'}</table></div>`;
+}
+
+window.openDoc = async (id, taskId) => {
+  state.doc = await api('/api/documents/'+id);
+  state.task = taskId || (state.doc.review_tasks.find(t=>t.status==='pending')||{}).id || null;
+  state.page = 1; state.selected = null; state.edits = {}; state.view = 'review'; render();
+};
+
+function flattenFields(fields){
+  const out = [];
+  for(const [k,v] of Object.entries(fields||{})){
+    if(Array.isArray(v)) v.forEach((item,i)=> out.push({key:k, index:i, label: item.parameter ? `${k}.${item.parameter}` : (item.trigger ? `${k}[${i}] ${item.trigger}` : `${k}[${i}]`), item}));
+    else if(v && typeof v==='object' && !('value' in v)) for(const [k2,v2] of Object.entries(v)) out.push({key:k, sub:k2, label:`${k}.${k2}`, item:v2});
+    else out.push({key:k, label:k, item:v});
+  }
+  return out;
+}
+function fieldValue(item){ return item.percent !== undefined && item.trigger !== undefined ? item.percent : item.value; }
+
+function renderReview(){
+  const d = state.doc, ext = d.extraction || {}, fields = ext.fields || {};
+  const flat = flattenFields(fields);
+  const sel = state.selected !== null ? flat[state.selected] : null;
+  const bbox = sel?.item?.source?.bbox;
+  const errors = ext.validation_errors || [];
+  app.innerHTML = `
+    <div class="card row"><strong class="ltr">${esc(d.file_name)}</strong> ${statusBadge(d.status)}
+      <span class="ltr muted">${esc(d.doc_type)} · confidence ${ext.overall_confidence ?? '—'} · provider ${esc(ext.provider||'')}</span>
+      <button onclick="state.view='home';render()">بازگشت</button></div>
+    ${errors.length ? `<div class="card"><h4>خطاهای اعتبارسنجی</h4>${errors.map(e=>`<div class="error">⚠ ${esc(e.message_fa)} <span class="ltr muted">(${esc(e.field)})</span></div>`).join('')}</div>` : ''}
+    <div class="review-grid">
+      <div class="card"><div class="row"><button onclick="changePage(-1)">صفحهٔ قبل</button>
+        <span>صفحه ${state.page} از ${d.page_count}</span><button onclick="changePage(1)">صفحهٔ بعد</button></div>
+        <div class="page-wrap" style="margin-top:10px">
+          <img src="${API}/api/documents/${d.id}/pages/${state.page}/image" alt="page">
+          ${bbox && sel.item.source.page===state.page ? `<div class="highlight" style="left:${bbox[0]*100}%;top:${bbox[1]*100}%;width:${(bbox[2]-bbox[0])*100}%;height:${(bbox[3]-bbox[1])*100}%"></div>` : ''}
+        </div></div>
+      <div class="card"><h4>فیلدها — برای هایلایت روی فیلد کلیک کنید</h4>
+        ${flat.map((f,i)=>{ const it=f.item||{}, src=it.source||{};
+          return `<div class="field ${state.selected===i?'selected':''}" onclick="selectField(${i})">
+            <div class="name">${esc(f.label)} <span class="conf ${it.confidence>=0.85?'high':'low'}">${it.confidence ?? 0}</span>
+            <span class="muted">page ${src.page ?? '—'}</span></div>
+            <div class="row"><input class="ltr" value="${esc(fieldValue(it) ?? '')}" onchange="editField(${i}, this.value)">
+            <span class="ltr muted">${esc(it.unit||'')}</span></div>
+            <div class="evidence">${esc(src.evidence_text||'بدون متن شاهد')}</div></div>`;}).join('') || '<p class="muted">فیلدی استخراج نشده است (نوع سند نامشخص یا اسکن بدون OCR).</p>'}
+        ${state.task ? `<div class="row" style="margin-top:12px">
+          <input id="reviewer" placeholder="نام بازبین" value="reviewer-1">
+          <button class="primary" onclick="approve()">تأیید (با اصلاحات)</button>
+          <button class="danger" onclick="rejectDoc()">رد</button></div>` : '<p class="muted">کار بازبینی بازی برای این سند نیست.</p>'}
+      </div>
+    </div>
+    <div class="card"><h4>ردپای ممیزی (Audit trail)</h4>
+      ${(d.audit||[]).map(a=>`<div class="muted ltr">${esc(a.created_at)} · ${esc(a.actor)} · ${esc(a.action)} · ${esc(JSON.stringify(a.after||{}))}</div>`).join('') || '—'}
+    </div>`;
+  window._flat = flat;
+}
+window.changePage = d => { state.page = Math.min(state.doc.page_count, Math.max(1, state.page+d)); renderReview(); };
+window.selectField = i => { state.selected = i; const p = window._flat[i]?.item?.source?.page; if(p) state.page = p; renderReview(); };
+window.editField = (i, value) => {
+  const f = window._flat[i], fields = JSON.parse(JSON.stringify(state.doc.extraction.fields));
+  const num = Number(value); const v = value !== '' && !isNaN(num) ? num : value;
+  if(f.index !== undefined){ if(fields[f.key][f.index].percent !== undefined) fields[f.key][f.index].percent = v; fields[f.key][f.index].value = v; }
+  else if(f.sub) fields[f.key][f.sub].value = v;
+  else fields[f.key].value = v;
+  state.edits = fields;
+};
+window.approve = async () => {
+  const reviewer = document.getElementById('reviewer').value || 'reviewer';
+  await api(`/api/review/${state.task}/approve`, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({corrected_fields: Object.keys(state.edits).length ? state.edits : null, reviewer_label: reviewer})});
+  openDoc(state.doc.id);
+};
+window.rejectDoc = async () => {
+  const reviewer = document.getElementById('reviewer').value || 'reviewer';
+  await api(`/api/review/${state.task}/reject`, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({reason:'rejected in review UI', reviewer_label: reviewer})});
+  openDoc(state.doc.id);
+};
+
+async function renderReports(){
+  const r = await api('/api/reports/accuracy'); const e = r.eval_report;
+  app.innerHTML = `<div class="card"><h3>گزارش دقت (دادهٔ مصنوعی نگه‌داشته‌شده)</h3>
+    ${e ? `<table>
+      <tr><td>اسناد ارزیابی</td><td>${e.held_out_documents}</td></tr>
+      <tr><td>دقت فیلدهای اجباری قرارداد</td><td>${e.field_accuracy.contract_required}</td></tr>
+      <tr><td>دقت ردیف‌های جدول مشخصات</td><td>${e.field_accuracy.spec_table_rows}</td></tr>
+      <tr><td>درستی ارجاع صفحه</td><td>${e.source_page_accuracy}</td></tr>
+      <tr><td>نرخ اصلاح انسانی (شبیه‌سازی)</td><td>${e.simulated_correction_rate}</td></tr>
+      <tr><td>تأیید خودکار بدون خطای اجباری</td><td>${e.routing.auto_approved_without_required_error_rate} (${e.routing.auto_approved} سند)</td></tr>
+      <tr><td>گرفتن خطاهای کاشته‌شده</td><td>${e.planted_errors.caught}/${e.planted_errors.held_out_total}</td></tr>
+      <tr><td>زمان پردازش p50 / p95 (ms)</td><td>${e.latency_ms.p50} / ${e.latency_ms.p95}</td></tr></table>
+      <p class="muted ltr">${esc(e.caveat)}</p>`
+    : '<p class="muted">گزارشی نیست؛ scripts/run_eval.py را اجرا کنید.</p>'}
+    <p><a href="${API}/api/exports/approved.xlsx"><button class="primary">دانلود Excel اسناد تأییدشده</button></a></p>
+    <p class="muted ltr">live: ${esc(JSON.stringify(r.live))}</p></div>`;
+}
+render().catch(e => app.innerHTML = `<div class="card error">خطا در اتصال به API: ${esc(e.message)}</div>`);
+</script>
+</body>
+</html>

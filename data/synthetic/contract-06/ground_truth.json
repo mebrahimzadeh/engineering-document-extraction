@@ -1,0 +1,89 @@
+{
+  "doc_id": "contract-06",
+  "doc_type": "contract",
+  "split": "dev",
+  "file": "data/synthetic/contract-06/document.pdf",
+  "page_count": 4,
+  "scan_like": false,
+  "planted_error": null,
+  "fields": {
+    "contract_number": {
+      "value": "SYN-C-1006",
+      "unit": null,
+      "page": 1
+    },
+    "party_a_name": {
+      "value": "Sigma Fictional Industries Co.",
+      "unit": null,
+      "page": 1
+    },
+    "party_b_name": {
+      "value": "Gamma Fictional Trading Co.",
+      "unit": null,
+      "page": 1
+    },
+    "subject": {
+      "value": "Inspection services for fictional pressure vessels",
+      "unit": null,
+      "page": 1
+    },
+    "total_amount_toman": {
+      "value": 15000000000,
+      "unit": "toman",
+      "page": 1
+    },
+    "currency": {
+      "value": "toman",
+      "unit": null,
+      "page": 1
+    },
+    "start_date_jalali": {
+      "value": "1404/08/09",
+      "unit": null,
+      "page": 2
+    },
+    "end_date_jalali": {
+      "value": "1406/02/09",
+      "unit": null,
+      "page": 2
+    },
+    "delivery_deadline_jalali": {
+      "value": "1405/02/09",
+      "unit": null,
+      "page": 2
+    },
+    "payment_terms": [
+      {
+        "percent": 20,
+        "trigger": "advance payment",
+        "page": 2
+      },
+      {
+        "percent": 50,
+        "trigger": "on delivery",
+        "page": 2
+      },
+      {
+        "percent": 30,
+        "trigger": "final acceptance",
+        "page": 2
+      }
+    ],
+    "late_penalty_percent_per_day": {
+      "value": 0.05,
+      "unit": "%/day",
+      "page": 2
+    },
+    "warranty_months": {
+      "value": 12,
+      "unit": "months",
+      "page": 2
+    },
+    "termination_clause_summary": {
+      "value": "Either party may terminate with 30 days written notice (Clause 9).",
+      "unit": null,
+      "page": 3
+    }
+  },
+  "synthetic": true
+}

@@ -1,0 +1,133 @@
+{
+  "doc_id": "tech-12",
+  "doc_type": "technical_spec",
+  "split": "dev",
+  "file": "data/synthetic/tech-12/document.xlsx",
+  "page_count": 1,
+  "scan_like": false,
+  "planted_error": null,
+  "fields": {
+    "equipment_name": {
+      "value": "Heat Exchanger",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Kian Fictional Machinery Co.",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-HX-177",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 250,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 16,
+        "unit": "bar",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 380,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 100,
+        "unit": "mm",
+        "page": 1
+      },
+      {
+        "parameter": "efficiency",
+        "value": 85,
+        "unit": "%",
+        "page": 1
+      },
+      {
+        "parameter": "operating_temperature",
+        "value": 80,
+        "unit": "C",
+        "page": 1
+      },
+      {
+        "parameter": "weight",
+        "value": 2400,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "DEMO-STD-77",
+        "unit": "-",
+        "page": 1
+      },
+      {
+        "parameter": "noise_level",
+        "value": 75,
+        "unit": "dB",
+        "page": 1
+      },
+      {
+        "parameter": "speed",
+        "value": 3550,
+        "unit": "rpm",
+        "page": 1
+      },
+      {
+        "parameter": "flow_rate",
+        "value": 125,
+        "unit": "m3/h",
+        "page": 1
+      },
+      {
+        "parameter": "dimensions",
+        "value": 800,
+        "unit": "mm",
+        "page": 1
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": -20,
+        "unit": "C",
+        "page": 1
+      },
+      "max_temperature_c": {
+        "value": 180,
+        "unit": "C",
+        "page": 1
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 1
+      },
+      "max_pressure_bar": {
+        "value": 16,
+        "unit": "bar",
+        "page": 1
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 12: verify heat exchanger alignment before commissioning.",
+        "page": 1
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 1
+      }
+    ]
+  },
+  "synthetic": true
+}

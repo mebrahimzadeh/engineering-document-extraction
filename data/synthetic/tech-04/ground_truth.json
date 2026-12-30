@@ -1,0 +1,115 @@
+{
+  "doc_id": "tech-04",
+  "doc_type": "technical_spec",
+  "split": "dev",
+  "file": "data/synthetic/tech-04/document.pdf",
+  "page_count": 2,
+  "scan_like": false,
+  "planted_error": "unit_not_allowed:working_pressure=kg",
+  "fields": {
+    "equipment_name": {
+      "value": "Heat Exchanger",
+      "unit": null,
+      "page": 1
+    },
+    "manufacturer_label": {
+      "value": "Saman Synthetic Systems",
+      "unit": null,
+      "page": 1
+    },
+    "model_code": {
+      "value": "SYN-HX-121",
+      "unit": null,
+      "page": 1
+    },
+    "spec_rows": [
+      {
+        "parameter": "power",
+        "value": 110,
+        "unit": "kW",
+        "page": 1
+      },
+      {
+        "parameter": "working_pressure",
+        "value": 64,
+        "unit": "kg",
+        "page": 1
+      },
+      {
+        "parameter": "voltage",
+        "value": 400,
+        "unit": "V",
+        "page": 1
+      },
+      {
+        "parameter": "speed",
+        "value": 1450,
+        "unit": "rpm",
+        "page": 1
+      },
+      {
+        "parameter": "reference_standard",
+        "value": "DEMO-STD-77",
+        "unit": "-",
+        "page": 1
+      },
+      {
+        "parameter": "inlet_diameter",
+        "value": 150,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "dimensions",
+        "value": 1600,
+        "unit": "mm",
+        "page": 2
+      },
+      {
+        "parameter": "weight",
+        "value": 2400,
+        "unit": "kg",
+        "page": 2
+      },
+      {
+        "parameter": "noise_level",
+        "value": 79,
+        "unit": "dB",
+        "page": 2
+      }
+    ],
+    "operating_limits": {
+      "min_temperature_c": {
+        "value": -10,
+        "unit": "C",
+        "page": 2
+      },
+      "max_temperature_c": {
+        "value": 150,
+        "unit": "C",
+        "page": 2
+      },
+      "min_pressure_bar": {
+        "value": 0,
+        "unit": "bar",
+        "page": 2
+      },
+      "max_pressure_bar": {
+        "value": 25,
+        "unit": "bar",
+        "page": 2
+      }
+    },
+    "notes": [
+      {
+        "value": "Synthetic note 4: verify heat exchanger alignment before commissioning.",
+        "page": 2
+      },
+      {
+        "value": "All values in this fictional datasheet are for demonstration only.",
+        "page": 2
+      }
+    ]
+  },
+  "synthetic": true
+}
